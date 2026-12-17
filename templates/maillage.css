@@ -1,0 +1,52 @@
+/* Modèle CSS du maillage local (rendu validé sur rzcharpente.fr).
+   À adapter : préfixe, variables de couleur du kit Elementor (--e-global-color-*), sélecteurs FOOTER-ID / RANGEE-COLONNES /
+   COLONNE-PRESTATIONS (IDs Elementor du footer), puce SVG des menus du footer. Couleurs RZ : rzc0004 brun (surtitres),
+   rzc0010 bordure claire, rzc0002 texte sur fond clair, secondary cuivre (survol), accent ocre (chevrons). */
+/* ==========================================================================
+   Maillage des pages locales (inc/maillage-local.php)
+   ========================================================================== */
+
+/* Bas de la section « Zone d'intervention » : listes de liens en deux colonnes, surtitre comme ceux du site. */
+.elementor-widget.prefixe-maillage-widget { width: 100%; max-width: 100%; align-self: stretch; }
+.prefixe-maillage { display: grid; gap: 32px; margin-top: 16px; }
+.prefixe-maillage__titre { display: flex; align-items: center; gap: 16px; margin: 0 0 10px; font-family: var(--e-global-typography-text-font-family), sans-serif; font-size: 16px; font-weight: 400; letter-spacing: .05em; line-height: 1.3; text-transform: uppercase; color: var(--e-global-color-rzc0004); }
+.prefixe-maillage__titre::before { content: ""; flex-shrink: 0; width: 40px; height: 1px; background: currentColor; }
+.prefixe-maillage__liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.prefixe-maillage__liste a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--e-global-color-rzc0010); font-size: 16px; line-height: 1.35; color: var(--e-global-color-rzc0002); text-decoration: none; transition: color .2s, border-color .2s; }
+.prefixe-maillage__liste a::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-top: 1.5px solid var(--e-global-color-accent); border-right: 1.5px solid var(--e-global-color-accent); transform: rotate(45deg); transition: transform .2s; }
+.prefixe-maillage__liste a:hover, .prefixe-maillage__liste a:focus-visible { border-color: var(--e-global-color-secondary); color: var(--e-global-color-secondary); }
+.prefixe-maillage__liste a:hover::after, .prefixe-maillage__liste a:focus-visible::after { transform: translateX(4px) rotate(45deg); }
+@media (max-width: 767px) { .prefixe-maillage__liste { grid-template-columns: 1fr; } }
+
+/* Footer : « Zones d'intervention » sous le menu Prestations, présenté comme ses entrées. */
+.FOOTER-ID .prefixe-zones-widget { margin-top: -24px; }
+.prefixe-zones { margin-top: 2.4px; font-family: var(--e-global-typography-text-font-family), sans-serif; font-size: var(--e-global-typography-text-font-size); }
+.prefixe-zones__bouton { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; color: var(--e-global-color-text); line-height: var(--e-global-typography-text-line-height); white-space: nowrap; transition: color .2s; }
+.prefixe-zones__bouton::-webkit-details-marker { display: none; }
+.prefixe-zones__bouton::before { content: ""; flex-shrink: 0; width: 3px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='13' viewBox='0 0 3 13' fill='none'%3E%3Cpath d='M0 10.4408C0.005 7.67749 0.012 2.15079 0 2.15079L3 0V13L0 10.4408Z' fill='%23C8943C'/%3E%3C/svg%3E") center / contain no-repeat; }
+.prefixe-zones__bouton::after { content: ""; width: 7px; height: 7px; margin-left: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.prefixe-zones[open] > .prefixe-zones__bouton::after { transform: translateY(2px) rotate(-135deg); }
+.prefixe-zones__bouton:hover, .prefixe-zones[open] > .prefixe-zones__bouton { color: var(--e-global-color-accent); }
+.prefixe-zones__bouton:focus-visible { outline: 1px solid var(--e-global-color-accent); outline-offset: 4px; }
+.prefixe-zones__panneau { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 40px; padding: 32px 36px; border: 1px solid rgba(200, 148, 60, .35); border-radius: 16px; background: #2a1e17; }
+.prefixe-zones__metier { margin: 0 0 12px; font-family: var(--e-global-typography-primary-font-family), sans-serif; font-size: 18px; font-weight: 700; color: var(--e-global-color-primary); }
+.prefixe-zones__col ul { margin: 0; padding: 0; list-style: none; }
+.prefixe-zones__col li + li { margin-top: 4px; }
+.prefixe-zones__col a { font-size: 15px; line-height: 1.5; color: var(--e-global-color-text); text-decoration: none; transition: color .2s; }
+.prefixe-zones__col a:hover, .prefixe-zones__col a:focus-visible { color: var(--e-global-color-accent); }
+
+/* Desktop : mega menu sur toute la largeur des colonnes du footer, ouvert sous elles (le script réserve sa hauteur). */
+@media (min-width: 1025px) {
+	.FOOTER-ID .RANGEE-COLONNES { position: relative; }
+	.FOOTER-ID .COLONNE-PRESTATIONS, .FOOTER-ID .COLONNE-PRESTATIONS .elementor-widget-shortcode { position: static; }
+	.prefixe-zones__panneau { position: absolute; z-index: 5; inset-inline: 0; bottom: 32px; }
+	.prefixe-zones[open] .prefixe-zones__panneau { animation: prefixe-zones-ouvre .22s ease-out; }
+	@keyframes prefixe-zones-ouvre { from { opacity: 0; transform: translateY(-8px); } }
+}
+/* Tablette et mobile : accordéon dans la colonne. */
+@media (max-width: 1024px) {
+	.prefixe-zones__panneau { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 14px; padding: 20px; }
+}
+@media (max-width: 767px) {
+	.prefixe-zones__panneau { grid-template-columns: 1fr; text-align: left; }
+}
